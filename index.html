@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Loyalty Audit - by MirMel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        body { font-family: 'Outfit', sans-serif; background: #020617; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden; }
+        .glass-card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .radar-pulse { position: absolute; width: 100%; height: 100%; border: 2px solid #ec4899; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2); opacity: 0; } }
+        .tap-effect:active { transform: scale(0.96); opacity: 0.8; }
+        #lie-detector { position: absolute; top: 20px; right: 20px; font-size: 8px; font-weight: bold; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; opacity: 0; transition: opacity 0.3s; z-index: 50; }
+
+        .glitch-active { animation: glitch-anim 0.2s infinite; filter: hue-rotate(90deg); }
+        @keyframes glitch-anim {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+
+        .subliminal-text { position: absolute; font-size: 10px; font-weight: 800; color: rgba(236, 72, 153, 0.4); text-transform: uppercase; pointer-events: none; animation: flash-subliminal 0.1s infinite; }
+        @keyframes flash-subliminal { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        .privacy-mask { filter: blur(8px); cursor: pointer; transition: filter 0.3s ease; }
+        .privacy-mask:active { filter: blur(0); }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="fixed top-[-10%] left-[-10%] w-[60%] h-[60%] bg-pink-600/10 blur-[120px] rounded-full -z-10"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-violet-600/10 blur-[120px] rounded-full -z-10"></div>
+
+    <div class="w-full max-w-md z-10" id="main-container">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl font-800 tracking-tighter bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent italic">LOYALTY AUDIT v2</h1>
+            <p class="text-[10px] font-bold tracking-[0.5em] text-pink-500/80 uppercase mt-1">Analysis by MirMel</p>
+        </header>
+
+        <main id="main-content" class="glass-card rounded-[3rem] p-8 shadow-2xl relative min-h-[480px] flex flex-col justify-center border border-white/10">
+            <div id="lie-detector">Anomalous Neural Activity Detected</div>
+
+            <div id="step-1" class="text-center space-y-6">
+                <div class="relative w-20 h-20 mx-auto">
+                    <div class="radar-pulse"></div>
+                    <div class="relative z-10 bg-slate-800 rounded-full p-5 text-3xl">👤</div>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold">Identity Check</h2>
+                    <p class="text-slate-400 text-xs mt-2">Masukkan nama lengkap untuk memulai sinkronisasi data perilaku digital.</p>
+                </div>
+                <input type="text" id="user-name" placeholder="Nama Subjek..." class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 focus:border-pink-500 outline-none text-center font-semibold text-white">
+                <button id="btn-start" class="w-full bg-gradient-to-r from-pink-500 to-violet-600 py-4 rounded-2xl font-black tracking-widest text-sm shadow-xl shadow-pink-500/20 tap-effect">MULAI AUDIT</button>
+            </div>
+
+            <div id="step-quiz" class="hidden w-full">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="q-counter" class="text-[10px] font-black text-pink-500 uppercase tracking-widest bg-pink-500/10 px-3 py-1 rounded-full">STEP 01</span>
+                    <span id="q-percent" class="text-xl font-black text-white/20 italic">0%</span>
+                </div>
+                <h3 id="question-text" class="text-xl font-bold text-white mb-8 min-h-[80px]"></h3>
+                <div id="options" class="space-y-3"></div>
+            </div>
+
+            <div id="step-loading" class="hidden text-center space-y-6 py-10 relative overflow-hidden">
+                <div id="subliminal-container"></div>
+                <div class="w-16 h-16 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <h2 class="text-pink-400 font-bold tracking-widest uppercase text-xs">Processing Algorithm...</h2>
+                <p id="loading-text" class="text-[10px] text-slate-500 font-mono italic">Extracting social history...</p>
+            </div>
+
+            <div id="step-finish" class="hidden text-center space-y-6 py-10">
+                <div class="text-6xl animate-bounce">🛡️</div>
+                <h2 class="text-2xl font-bold">Audit Berhasil</h2>
+                <p class="text-slate-400 text-sm px-4">Laporan telah dienkripsi secara aman dan dikirim ke Dashboard Admin Mira Melinda.</p>
+                <button onclick="location.reload()" class="mt-4 text-[10px] font-bold text-pink-500 uppercase tracking-widest border border-pink-500/20 px-6 py-2 rounded-full">Selesai</button>
+            </div>
+        </main>
+
+        <button id="btn-open-admin" class="w-full mt-8 py-2 text-[9px] font-bold text-slate-600 uppercase tracking-[0.4em]">AUTHORIZED PERSONNEL ONLY</button>
+    </div>
+
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-6">
+        <div class="glass-card p-8 rounded-[2.5rem] w-full max-w-sm text-center">
+            <h2 class="font-black text-pink-400 uppercase tracking-widest text-xs mb-6">Security Access Required</h2>
+            <input type="password" id="admin-pw" placeholder="••••••" class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 focus:border-pink-500 outline-none text-center mb-6 font-mono tracking-[0.5em] text-white">
+            <div class="flex gap-4">
+                <button id="btn-close-login" class="flex-1 py-3 text-[10px] font-bold uppercase opacity-40">Batal</button>
+                <button id="btn-login-submit" class="flex-1 bg-white text-black rounded-xl text-[10px] font-bold uppercase tracking-widest">Akses</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-section" class="hidden fixed inset-0 bg-[#020617] z-[60] p-6 overflow-y-auto">
+        <div class="max-w-md mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-black italic tracking-tighter text-white">DATA LOGS</h2>
+                <div class="flex gap-2">
+                    <button id="btn-copy-link" class="bg-blue-500/20 text-blue-400 p-3 rounded-2xl text-xs font-bold">🔗 Link</button>
+                    <button id="btn-clean-data" class="bg-red-500/20 text-red-400 p-3 rounded-2xl text-xs font-bold">🗑️ Clean</button>
+                    <button id="btn-close-admin" class="bg-white/5 p-3 rounded-2xl">✕</button>
+                </div>
+            </div>
+            <p class="text-[9px] text-pink-500 mb-4 font-bold uppercase tracking-widest">Tap & Hold data to decrypt privacy mask</p>
+            <div id="admin-results" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <audio id="sfx-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAk7r6qTfOQFPi_e3jVbEFvqGD0lqfpy2k",
+            authDomain: "the-loyalty-audit.firebaseapp.com",
+            databaseURL: "https://the-loyalty-audit-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "the-loyalty-audit",
+            storageBucket: "the-loyalty-audit.firebasestorage.app",
+            messagingSenderId: "344520319048",
+            appId: "1:344520319048:web:966eddec6fae432f1ff87d",
+            measurementId: "G-TGW0BFGBF8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const resultsRef = ref(db, 'audit_results');
+
+        // Global Variables
+        let currentQuestion = 0;
+        let score = 0;
+        let currentUserName = "";
+        let lastClickTime;
+        let susAnswers = 0;
+        let auditStartTime, auditEndTime;
+        let firebaseData = [];
+
+        // Questions Array
+        const questions = [
+            { q: "Apa hal pertama yang biasanya kamu perhatikan dari orang baru?", a: ["Gaya berpakaiannya", "Cara bicaranya", "Tatapan matanya"] },
+            { q: "Aplikasi apa yang paling sering kamu gunakan untuk mencari hiburan?", a: ["Instagram/TikTok", "Youtube/Netflix", "Aplikasi Game"] },
+            { q: "Bagaimana cara kamu mematikan alarm di pagi hari?", a: ["Langsung bangun", "Tunda berkali-kali", "Cek notifikasi dulu"] },
+            { q: "Apa yang kamu lakukan jika melihat notifikasi saat sedang makan?", a: ["Langsung buka", "Hanya intip layar", "Abaikan sampai selesai"] },
+            { q: "Apa tipe wallpaper HP kamu saat ini?", a: ["Foto sendiri/Pasangan", "Pemandangan/Abstrak", "Bawaan pabrik"] },
+            { q: "Apa yang kamu rasakan jika HP tiba-tiba mati total?", a: ["Sangat gelisah", "Bingung harus apa", "Santai saja"] },
+            { q: "Berapa banyak tab yang biasanya terbuka di browser HP-mu?", a: ["Satu atau dua saja", "Lumayan banyak", "Sangat banyak (99+)"] },
+            { q: "Apakah kamu tipe orang yang suka menghapus pesan chat lama?", a: ["Hampir tidak pernah", "Jika memori penuh", "Sering saya bersihkan"] },
+            { q: "Bagaimana caramu merespon pesan dari orang asing di DM?", a: ["Balas kalau menarik", "Hanya baca saja", "Hapus/Abaikan"] },
+            { q: "Apa yang paling kamu sukai saat sedang sendirian?", a: ["Scroll media sosial", "Istirahat/Tidur", "Mendengarkan musik"] },
+            { q: "Apakah kamu sering mengganti nama atau inisial kontak di HP?", a: ["Hanya orang terdekat", "Cukup sering", "Tidak pernah"] },
+            { q: "Apa reaksimu saat melihat postingan galau teman di sosmed?", a: ["Tanya ada apa", "Melewati begitu saja", "Beri Like"] },
+            { q: "Jika ada fitur 'Mode Pesawat' otomatis di malam hari, kamu akan...", a: ["Senang sekali", "Mungkin pakai", "Tidak mau pakai"] },
+            { q: "Apa genre film yang paling mencerminkan kehidupanmu?", a: ["Romance/Drama", "Action/Mystery", "Comedy"] },
+            { q: "Seberapa sering kamu mengganti Password akun sosmed?", a: ["Sering", "Hanya kalau lupa", "Hampir tidak pernah"] },
+            { q: "Apa yang kamu cari saat sedang bosan menunggu antrean?", a: ["Main game di HP", "Buka aplikasi Chat", "Melihat sekitar saja"] },
+            { q: "Bagaimana menurutmu tentang orang yang punya 2 akun sosmed?", a: ["Hal yang wajar", "Bisa dimengerti", "Agak mencurigakan"] },
+            { q: "Apa reaksi pertamamu jika layar HP-mu pecah?", a: ["Langsung ganti baru", "Sedih tapi tetap pakai", "Biasa saja"] },
+            { q: "Seberapa sering kamu menggunakan mode 'Dark Mode'?", a: ["Selalu", "Kadang-kadang", "Lebih suka mode terang"] },
+            { q: "Apa hal yang paling rahasia bagi orang modern saat ini?", a: ["Riwayat pencarian", "Galeri foto", "Isi Chat"] },
+            { q: "Bagaimana caramu menyimpan foto-foto lama?", a: ["Simpan di cloud/Drive", "Biarkan di memori HP", "Pindah ke folder rahasia"] },
+            { q: "Apa aplikasi yang pertama kamu download di HP baru?", a: ["Aplikasi Chat", "Media Sosial", "Aplikasi Belanja"] },
+            { q: "Apakah kamu suka memberikan 'Like' pada foto lawan jenis?", a: ["Sangat sering", "Hanya ke teman", "Jarang sekali"] },
+            { q: "Bagaimana perasaanmu jika seseorang meminjam HP-mu sebentar?", a: ["Sangat waswas", "Sedikit risih", "Silakan saja"] },
+            { q: "Apa caramu untuk melepas stres paling cepat?", a: ["Curhat ke teman", "Jalan-jalan sendiri", "Main media sosial"] },
+            { q: "Jika bisa menghilang selama satu hari, kamu akan ke mana?", a: ["Ke tempat baru", "Cukup di kamar saja", "Menemui seseorang"] },
+            { q: "Apa yang kamu lakukan jika tidak sengaja melihat chat orang lain?", a: ["Lanjut membaca", "Langsung berpaling", "Biasa saja"] },
+            { q: "Apa hal yang membuatmu merasa sangat dihargai?", a: ["Waktu luang bersama", "Pesan singkat yang manis", "Kepercayaan penuh"] },
+            { q: "Bagaimana caramu mengakhiri percakapan yang membosankan?", a: ["Balas singkat saja", "Bilang ingin pergi", "Langsung ditinggal saja"] },
+            { q: "Terakhir, seberapa penting kejujuran bagimu?", a: ["Sangat penting", "Penting tapi kondisional", "Yang penting tidak menyakiti"] }
+        ];
+
+        // --- Core Functions ---
+        function playSFX() { document.getElementById('sfx-click').currentTime = 0; document.getElementById('sfx-click').play(); }
+
+        async function getDeepTrace() {
+            const ua = navigator.userAgent;
+            let device = "Unknown";
+            if (/android/i.test(ua)) device = "Android";
+            else if (/iPhone|iPad|iPod/i.test(ua)) device = "iOS";
+            else if (/Windows/i.test(ua)) device = "Windows";
+
+            let connection = "WiFi/LTE";
+            if (navigator.connection) connection = navigator.connection.effectiveType || "Unknown";
+
+            let batteryInfo = "N/A";
+            if (navigator.getBattery) {
+                const b = await navigator.getBattery();
+                batteryInfo = `${Math.round(b.level * 100)}% ${b.charging ? '⚡' : '🔋'}`;
+            }
+            return { device, connection, batteryInfo, ua };
+        }
+
+        function triggerGlitch() {
+            const main = document.getElementById('main-container');
+            main.classList.add('glitch-active');
+            setTimeout(() => main.classList.remove('glitch-active'), 500);
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('q-counter').innerText = `STEP ${currentQuestion + 1 < 10 ? '0' : ''}${currentQuestion + 1}`;
+            document.getElementById('q-percent').innerText = `${Math.round(((currentQuestion + 1) / questions.length) * 100)}%`;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = "";
+            q.a.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-2xl border border-white/5 bg-white/5 tap-effect transition-all text-sm font-medium text-slate-200";
+                btn.innerText = opt;
+                btn.onclick = () => nextQuestion(index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion(index) {
+            playSFX();
+            const now = Date.now();
+            if (now - lastClickTime < 1500) {
+                triggerGlitch();
+                const detector = document.getElementById('lie-detector');
+                detector.style.opacity = 1;
+                setTimeout(() => detector.style.opacity = 0, 1500);
+            }
+            lastClickTime = now;
+            if (index === 0 && currentQuestion > 15) susAnswers++;
+            score += index; 
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++; showQuestion();
+            } else { 
+                auditEndTime = new Date().toLocaleTimeString('id-ID');
+                runDramatization(); 
+            }
+        }
+
+        function runDramatization() {
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+            const msgs = ["Verifying heart rate...", "Analyzing pupil dilation...", "Metadata matched.", "Syncing behavior logs...", "Deep tracing location..."];
+            const container = document.getElementById('subliminal-container');
+            const subliminalInterval = setInterval(() => {
+                const text = document.createElement('div');
+                text.className = 'subliminal-text';
+                text.style.left = Math.random() * 80 + '%';
+                text.style.top = Math.random() * 80 + '%';
+                text.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+                container.appendChild(text);
+                setTimeout(() => text.remove(), 200);
+            }, 300);
+            setTimeout(() => {
+                clearInterval(subliminalInterval);
+                finishAudit();
+            }, 5000);
+        }
+
+        async function finishAudit() {
+            const trace = await getDeepTrace();
+            let status = (score >= 45) ? "💎 HIGH INTEGRITY" : (score >= 25) ? "🌓 NEUTRAL ZONE" : "🚨 CRITICAL";
+            
+            const payload = {
+                name: currentUserName,
+                status: status,
+                sus: susAnswers,
+                trace: trace,
+                startTime: auditStartTime,
+                endTime: auditEndTime,
+                date: new Date().toLocaleDateString('id-ID'),
+                timestamp: serverTimestamp()
+            };
+
+            // SIMPAN KE FIREBASE
+            push(resultsRef, payload).then(() => {
+                document.getElementById('step-loading').classList.add('hidden');
+                document.getElementById('step-finish').classList.remove('hidden');
+            });
+        }
+
+        // --- ADMIN & AUTH LOGIC ---
+        function updateAdminTable() {
+            const container = document.getElementById('admin-results');
+            container.innerHTML = "";
+            firebaseData.forEach((item) => {
+                const susLevel = item.sus > 5 ? '⭐⭐⭐' : item.sus > 2 ? '⭐⭐' : '⭐';
+                container.innerHTML += `
+                    <div class="glass-card p-6 rounded-[2rem] border-l-4 ${item.status.includes('🚨') ? 'border-l-red-500' : 'border-l-green-500'}">
+                        <div class="privacy-mask"> 
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-white text-lg">${item.name}</h4>
+                                    <p class="text-[10px] font-black tracking-widest uppercase mt-1 ${item.status.includes('🚨') ? 'text-red-400' : 'text-green-400'}">${item.status}</p>
+                                </div>
+                                <span class="text-xs">${susLevel}</span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
+                                <div><p class="text-[7px] text-slate-500 uppercase font-bold">Battery</p><p class="text-[9px] text-pink-400 font-mono">${item.trace?.batteryInfo || 'N/A'}</p></div>
+                                <div><p class="text-[7px] text-slate-500 uppercase font-bold">Net</p><p class="text-[9px] text-blue-400 font-mono">${item.trace?.connection || '?'}</p></div>
+                                <div><p class="text-[7px] text-slate-500 uppercase font-bold">Start</p><p class="text-[9px] text-slate-300 font-mono">${item.startTime || '?'}</p></div>
+                                <div><p class="text-[7px] text-slate-500 uppercase font-bold">End</p><p class="text-[9px] text-slate-300 font-mono">${item.endTime || '?'}</p></div>
+                                <div class="col-span-2"><p class="text-[7px] text-slate-500 uppercase font-bold">Device</p><p class="text-[9px] text-slate-400 font-mono">${item.trace?.device || 'Unknown'}</p></div>
+                            </div>
+                            <p class="text-[8px] text-slate-600 mt-3 uppercase font-mono">${item.date}</p>
+                        </div>
+                        <button class="btn-delete mt-4 text-[9px] text-red-500/50 hover:text-red-500 font-bold uppercase" data-id="${item.id}">Destroy Log</button>
+                    </div>`;
+            });
+
+            // Handle delete clicks
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.onclick = (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    if(confirm("Hapus data ini selamanya?")) {
+                        remove(ref(db, `audit_results/${id}`));
+                    }
+                };
+            });
+        }
+
+        // Listen for Firebase Changes
+        onValue(resultsRef, (snapshot) => {
+            const data = snapshot.val();
+            firebaseData = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    firebaseData.unshift({ id: key, ...data[key] });
+                });
+            }
+            if (!document.getElementById('admin-section').classList.contains('hidden')) {
+                updateAdminTable();
+            }
+        });
+
+        // Event Listeners
+        document.getElementById('btn-start').onclick = () => {
+            currentUserName = document.getElementById('user-name').value;
+            if (!currentUserName) return alert("Subjek wajib isi nama!");
+            playSFX();
+            auditStartTime = new Date().toLocaleTimeString('id-ID');
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-quiz').classList.remove('hidden');
+            lastClickTime = Date.now();
+            showQuestion();
+        };
+
+        document.getElementById('btn-open-admin').onclick = () => {
+            playSFX();
+            document.getElementById('login-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('btn-close-login').onclick = () => {
+            playSFX();
+            document.getElementById('login-modal').classList.add('hidden');
+        };
+
+        document.getElementById('btn-login-submit').onclick = () => {
+            if (document.getElementById('admin-pw').value === "071007") {
+                playSFX();
+                document.getElementById('login-modal').classList.add('hidden');
+                document.getElementById('admin-section').classList.remove('hidden');
+                updateAdminTable();
+            } else { alert("WRONG PIN"); }
+        };
+
+        document.getElementById('btn-close-admin').onclick = () => {
+            document.getElementById('admin-section').classList.add('hidden');
+        };
+
+        document.getElementById('btn-copy-link').onclick = () => {
+            playSFX();
+            const link = window.location.href;
+            navigator.clipboard.writeText(`Coba test kepribadian ini, akurat banget! ➔ Personality Test: ${link}`);
+            alert("Mystery Link copied!");
+        };
+
+        document.getElementById('btn-clean-data').onclick = () => {
+            if(confirm("Hapus SELURUH data di database?")) {
+                remove(resultsRef);
+            }
+        };
+
+    </script>
+</body>
+</html>
